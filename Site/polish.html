@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Настройте бег, прыжок и рывок вместе с анимацией персонажа.">
+  <title>Полишинг — Game Mechanics Lab</title>
+  <!-- Графика: favicon. Тот же файл используется для логотипа. -->
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-title">К содержанию</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Графика: логотип сайта. -->
+      <a class="brand" href="index.html"><img data-asset="logo" src="assets/logo.png" width="24" height="24" alt="">Game Mechanics Lab</a>
+      <nav aria-label="Главное меню">
+        <a href="index.html">Главная</a>
+        <a href="movement.html">Бег</a>
+        <a href="jump.html">Прыжок</a>
+        <a href="dash.html">Рывок</a>
+        <a href="polish.html" aria-current="page">Полишинг</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div id="page" data-mechanic="polish">
+      <section class="page-intro" aria-labelledby="page-title">
+        <h1 id="page-title">Полишинг</h1>
+        <p>Настройте бег, прыжок и рывок вместе с анимацией персонажа.</p>
+      </section>
+      <template id="experiment-template">
+        <p>Попробуйте тот же маршрут при разных настройках наклона, поворота и деформации персонажа.</p>
+        <p class="key-hint">A / D или ← / → - движение. Пробел - прыжок. Shift - рывок. R - перезапуск.</p>
+      </template>
+    </div>
+    <section id="lab" class="lab" aria-label="Демонстрация">
+      <div class="play-column">
+        <div class="game-screen">
+          <canvas id="unity-canvas" tabindex="0" aria-label="Игровая площадка"></canvas>
+          <div id="game-message" class="game-message" role="status">
+            <p id="game-status">Подготовка демонстрации…</p>
+            <progress id="game-progress" max="1" hidden aria-label="Загрузка Unity"></progress>
+            <button type="button" id="retry-button" hidden>Повторить</button>
+          </div>
+        </div>
+        <fieldset id="game-controls" class="game-controls" disabled>
+          <legend class="sr-only">Управление персонажем</legend>
+          <div class="direction-controls">
+            <button type="button" data-action="left">Влево</button>
+            <button type="button" data-action="right">Вправо</button>
+          </div>
+          <button type="button" data-action="jump">Прыжок</button>
+          <button type="button" data-action="dash">Рывок</button>
+          <button type="button" id="restart-button" aria-keyshortcuts="R">Перезапустить</button>
+        </fieldset>
+        <dl id="metrics" class="metrics" aria-label="Показатели" hidden></dl>
+        <section class="experiment panel" aria-labelledby="experiment-title">
+          <h2 id="experiment-title">Как проверить</h2>
+          <div id="experiment"></div>
+        </section>
+      </div>
+      <section class="settings panel" aria-labelledby="settings-title">
+        <h2 id="settings-title">Параметры</h2>
+        <fieldset id="parameter-controls" disabled>
+          <legend class="sr-only">Настройки текущей механики</legend>
+          <div id="parameters"></div>
+          <button type="button" class="reset-button" id="reset-button">Сбросить параметры</button>
+        </fieldset>
+      </section>
+    </section>
+    <noscript><p>Для запуска демонстраций включите JavaScript.</p></noscript>
+  </main>
+  <footer class="site-footer"><div class="container">Game Mechanics Lab · Курсовой проект по фронтенду</div></footer>
+</body>
+</html>
